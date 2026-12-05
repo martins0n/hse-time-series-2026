@@ -1,0 +1,15 @@
+# etna на PyPI теперь называется ts-etna (имя etna заблокировано). Python 3.11-3.12
+# Версии как в проверенном прогоне решения (README.md). Грейдер ставит отсюда, поэтому всё запинено:
+# непиненный пакет поставится в последней версии в день пересборки кеша и может всё сломать.
+ts-etna[torch,chronos]==3.0.0
+# pyarrow>=26 требует numpy 2, а ts-etna 3.0 ставит numpy<2
+pyarrow==25.0.1
+# scikit-learn>=1.7 ломает LabelEncoderTransform из etna 3.0 на категориальных признаках
+scikit-learn==1.6.1
+# transformers>=4.54 ломает Chronos-Bolt из etna 3.0
+transformers==4.53.3
+lightning==2.6.6
+# torch без CUDA: в грейдере GPU нет, а CUDA-колёса весят несколько ГБ.
+# С этим индексом pip под Linux и Windows ставит 2.15.0+cpu, под macOS обычное колесо
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
